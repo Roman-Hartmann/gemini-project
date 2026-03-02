@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семейная пасека Скворцовых | Натуральный мёд</title>
+    <!-- Подключение шрифтов от Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Подключение иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ ЦВЕТА --- */
+        :root {
+            --primary-bg: #FCF9F2; /* Кремовый */
+            --secondary-bg: #FFFDF9; /* Светло-кремовый */
+            --accent-color: #E68A00; /* Медово-оранжевый */
+            --accent-hover: #CC7A00; /* Темный мед */
+            --text-dark: #4A2C11; /* Темно-коричневый */
+            --text-light: #8A5A2B; /* Светло-коричневый */
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Плавная прокрутка */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- НАВИГАЦИОННОЕ МЕНЮ --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(252, 249, 242, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(74, 44, 17, 0.08);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(74, 44, 17, 0.6), rgba(74, 44, 17, 0.7)), 
+                        url('https://images.unsplash.com/photo-1587049352847-81a56d773c1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(230, 138, 0, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 138, 0, 0.6);
+        }
+
+        /* --- СЕКЦИИ --- */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '🐝';
+            display: block;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+
+        /* --- О КОМПАНИИ --- */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(74, 44, 17, 0.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* --- ПРОДУКЦИЯ (МЕНЮ) --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(74, 44, 17, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(230, 138, 0, 0.15);
+        }
+
+        .product-img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* --- КОНТАКТЫ --- */
+        #contact {
+            background-color: var(--secondary-bg);
+            border-radius: 20px;
+            padding: 80px 40px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            flex: 1;
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(74, 44, 17, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-item h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            color: var(--text-light);
+        }
+
+        /* --- ФУТЕР --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        /* --- АНИМАЦИИ --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- МОБИЛЬНАЯ АДАПТАЦИЯ --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Для упрощения скрываем меню на мобильных, можно добавить бургер */
+            }
+            .hero h1 { font-size: 40px; }
+            .hero p { font-size: 18px; }
+            .about-content {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .section-title { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-jar"></i> Пасека Скворцовых
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#products">Сорта мёда</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Золото природы в каждой капле</h1>
+            <p>100% натуральный мёд и пчелопродукты с семейной пасеки. Традиции качества, передаваемые из поколения в поколение.</p>
+            <a href="#products" class="btn">Выбрать мёд</a>
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about">
+        <h2 class="section-title">Наша история</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>С любовью к природе и пчелам</h3>
+                <p>Мы, семья Скворцовых, занимаемся пчеловодством уже более 30 лет. Наша пасека расположена в экологически чистом районе, вдали от трасс и крупных производств, что позволяет нашим пчелам собирать самый чистый нектар.</p>
+                <p>Мы не используем химикаты и искусственные добавки. Наш мёд — это живой продукт, который мы собираем вручную, сохраняя все его полезные свойства, витамины и неповторимый аромат.</p>
+                <p>Покупая мёд у нас, вы получаете теплоту наших рук и частичку сибирского лета!</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1577909386407-e850eb811fb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Пчеловод проверяет соты">
+            </div>
+        </div>
+    </section>
+
+    <!-- Ассортимент мёда -->
+    <section id="products">
+        <h2 class="section-title">Наш ассортимент</h2>
+        <div class="products-grid">
+            
+            <!-- Продукт 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1628045607316-2495bba6e9cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Липовый мёд" class="product-img">
+                <div class="product-info">
+                    <h3>Липовый мёд</h3>
+                    <p>Светлый, душистый, с нежным цветочным послевкусием. Идеально помогает при простудах.</p>
+                    <div class="price">от 500 ₽ / кг</div>
+                </div>
+            </div>
+
+            <!-- Продукт 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1596489396657-33eeeb2dd9a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Гречишный мёд" class="product-img">
+                <div class="product-info">
+                    <h3>Гречишный мёд</h3>
+                    <p>Темный, терпкий, с легкой горчинкой. Богат железом и полезен для крови.</p>
+                    <div class="price">от 450 ₽ / кг</div>
+                </div>
+            </div>
+
+            <!-- Продукт 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1587049352858-ebdc8db05696?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Цветочный мёд" class="product-img">
+                <div class="product-info">
+                    <h3>Цветочный (Разнотравье)</h3>
+                    <p>Собран с луговых трав. Насыщенный аромат лета и универсальный мягкий вкус.</p>
+                    <div class="price">от 400 ₽ / кг</div>
+                </div>
+            </div>
+
+            <!-- Продукт 4 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1558500204-638202283e35?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Акациевый мёд" class="product-img">
+                <div class="product-info">
+                    <h3>Акациевый мёд</h3>
+                    <p>Жидкое золото. Долго не кристаллизуется, гипоаллергенный и очень нежный.</p>
+                    <div class="price">от 600 ₽ / кг</div>
+                </div>
+            </div>
+
+            <!-- Продукт 5 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1587049352847-81a56d773c1c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Соты медовые" class="product-img">
+                <div class="product-info">
+                    <h3>Мёд в сотах</h3>
+                    <p>Самый природный формат. Натуральный воск полезен для жевания и десен.</p>
+                    <div class="price">от 700 ₽ / кг</div>
+                </div>
+            </div>
+
+            <!-- Продукт 6 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1614713567670-650a297eef84?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Крем-мёд" class="product-img">
+                <div class="product-info">
+                    <h3>Крем-мёд с малиной</h3>
+                    <p>Взбитый цветочный мёд с добавлением сублимированной малины. Нежный десерт.</p>
+                    <div class="price">350 ₽ / 250г</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact">
+        <h2 class="section-title">Ждем вас в гости</h2>
+        <div class="contact-container">
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <h4>Где мы находимся</h4>
+                <p>д. Медовая Долина<br>ул. Цветочная, д. 15<br>Эко-район</p>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-clock"></i>
+                <h4>Часы работы</h4>
+                <p>Понедельник - Пятница:<br>09:00 - 19:00<br>Выходные: 10:00 - 17:00</p>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <h4>Связаться с нами</h4>
+                <p>+7 (999) 123-45-67<br>hello@skvortsov-honey.ru</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2024 Семейная пасека Скворцовых. Все права защищены. Создано с любовью к природе.</p>
+    </footer>
+
+</body>
+</html>
